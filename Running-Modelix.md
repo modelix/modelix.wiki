@@ -33,6 +33,7 @@ If you still want to install a PostgreSQL server check the files [./db/initdb.sq
     - `./generate.sh`
     - `./kubernetes-create-secret.sh`
 - `./kubernetes-apply-local.sh`
+- `minikube service proxy`
 
 ## Running in the google cloud
 
