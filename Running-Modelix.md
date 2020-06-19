@@ -28,7 +28,7 @@ If you still want to install a PostgreSQL server check the files [./db/initdb.sq
 - `minikube start --cpus=6 --memory=12GB --disk-size=40GB`
 
 - `./kubernetes-modelsecret.sh`
-- SSL certificate (not supported yet)
+- SSL certificate (not supported yet, this can be skipped)
     - `cd ssl`
     - `./generate.sh`
     - `./kubernetes-create-secret.sh`
