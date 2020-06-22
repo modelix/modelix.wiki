@@ -18,3 +18,18 @@ To add the `public` flag, first go to the `Structure` aspect of the language at 
 
 Rebuilding the language and reloading the page will make the flag available to the end-user.
 
+## The Stuff around the editor
+
+If you play with the samples and tutorial, you will see various HTML pages "around" the core node editor. These pages are obviously also served by the web server that runs in MPS (`localhost:3333`). The pages are created through incremental transformations based on the Shadow Models framework. If you check out the `web` aspect of the `org.modelix.samples.entities` you can see two more relevant constructs.
+
+The `HttpPage` roots effectively define REST endpoints. 
+
+```
+http page /entities/model?model=... { 
+  path: /entities/model     
+  parameters: model : node<Model>        
+  title: "Entities (" + model.name + ")"                      
+  transformation: call EntitiesWebPages.entitiesPage model                             
+}
+```
+
