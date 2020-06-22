@@ -22,7 +22,7 @@ Rebuilding the language and reloading the page will make the flag available to t
 
 If you play with the samples and tutorial, you will see various HTML pages "around" the core node editor. These pages are obviously also served by the web server that runs in MPS (`localhost:3333`). The pages are created through incremental transformations based on the Shadow Models framework. If you check out the `web` aspect of the `org.modelix.samples.entities` you can see two more relevant constructs.
 
-The `HttpPage` roots effectively define REST endpoints. 
+The `HttpPage` roots effectively define http endpoints. It defines a URL incl. parameters, a page title as well as the HTML page that is shown; that page is created via a transformation.
 
 ```
 http page /entities/model?model=... { 
@@ -33,3 +33,4 @@ http page /entities/model?model=... {
 }
 ```
 
+This transformation is located in `EntitiesWebPages`, an root that contains shadow model transformations. It builds the AST of a HTML page using concepts (defined as part of the modelix project) that represent HTML. Ultimately this HTML embeds the actual editor for an MPS node (`call pages.nodeEditor _ `). How this then exactly works will be explained later.
