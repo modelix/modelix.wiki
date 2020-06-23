@@ -4,24 +4,12 @@ You need a PostgreSQL database, the model server and the MPS plugin for the UI s
 
 ## Running without kubernetes
 
-While you can install PostgreSQL locally it's easier to just run the docker image.
-This gives you an empty ready to use database each time you restart the docker image.
-If you still want to install a PostgreSQL server check the files [./db/initdb.sql](./db/initdb.sql) and
-[./model-server/src/main/resources/org/modelix/model/server/database.properties](./model-server/src/main/resources/org/modelix/model/server/database.properties). 
+- `./gradlew` in the root directory
+- open the project in the folder "mps" with MPS 2020.1.1
+- <http://localhost:33333/>
 
-- docker: you need Docker on your machine; get it from https://docs.docker.com/docker-for-mac/install/ and then run it via `docker.app`.
-
-- database
-    - Change the port in [./model-server/src/main/resources/org/modelix/model/server/database.properties](./model-server/src/main/resources/org/modelix/model/server/database.properties) to 54333; that number is then mentioned twice, before and after the colon
-    - set up the database via `./docker-build-db.sh` (in the main modelix directory)
-    - run the database via `./docker-run-db.sh`
-- model server
-    - change to the `model-server` directory
-    - run `./gradlew run`
-- Web Server + Backend
-    - open the project in the folder "mps" with MPS; you might want to rebuild it in the IDE; MPS runs the web server and is necessary to modify models.
-- Browser Client
-    - point your browser to <http://localhost:33333/>
+This allows you to edit the models stored locally in MPS.
+For running the model server you need a kubernetes cluster.
 
 ## Running with minikube
 
