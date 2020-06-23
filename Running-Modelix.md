@@ -9,7 +9,21 @@ You need a PostgreSQL database, the model server and the MPS plugin for the UI s
 - <http://localhost:33333/>
 
 This allows you to edit the models stored locally in MPS.
-For running the model server you need a kubernetes cluster.
+Optionally, you can run the model server and connect your MPS to it:
+
+- database
+  - option 1: run the docker image
+    - install docker: <https://docs.docker.com/get-docker/>
+    - `./docker-build-db.sh`
+    - `./docker-run-db.sh`
+    - Change the port in [./model-server/src/main/resources/org/modelix/model/server/database.properties](./model-server/src/main/resources/org/modelix/model/server/database.properties) from 5432 to 54333
+  - option 2: use your own PostgreSQL server
+    - check the file [./db/initdb.sql](./db/initdb.sql) for the required schema
+    - adjust the connection properties in [./model-server/src/main/resources/org/modelix/model/server/database.properties](./model-server/src/main/resources/org/modelix/model/server/database.properties)
+- model server
+  - `cd model-server`
+  - `./gradlew run`
+
 
 ## Running with minikube
 
