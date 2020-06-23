@@ -23,7 +23,14 @@ Optionally, you can run the model server and connect your MPS to it:
 - model server
   - `cd model-server`
   - `./gradlew run`
-
+- connect MPS to the model server
+  - open the "Cloud" view in the bottom left corner
+  - In the context menu of the root node labeled "Cloud" choose "Add Repository"
+  - type `http://localhost:28101/`
+  - navigate to "default tree (default)" > "data [master]" > "ROOT #1" and choose "Add Module" from the context menu
+  - add a model to that module using the context menu
+  - choose "Bind to Transient Module" from the context menu of the module
+  - you should now see that module at the end in the "Project" view
 
 ## Running with minikube
 
