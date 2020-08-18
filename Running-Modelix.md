@@ -34,16 +34,19 @@ Optionally, you can run the model server and connect your MPS to it:
 
 ## Running with minikube
 
-- `minikube start --cpus=6 --memory=12GB --disk-size=40GB`
-
+- `minikube start --cpus=4 --memory=8GB --disk-size=40GB`
 - `./kubernetes-modelsecret.sh`
-- SSL certificate (not supported yet, this can be skipped)
+- SSL certificate
     - `cd ssl`
     - `./generate.sh`
     - `./kubernetes-create-secret.sh`
+    - `cd ..`
+- `eval $(minikube -p minikube docker-env)`
+- `./docker-build-all.sh`
 - `./kubernetes-apply-local.sh`
 - Wait ~2 minutes. You can check the status of the cluster using `minikube dashboard` or `kubectl get all`
 - `minikube service proxy`
+- connect MPS to the model server: same steps as described at "Running without kubernetes", but use the URL you see when you executed `minikube service proxy` and append "model/" (e.g. http://192.168.64.2:31894/model/)
 
 ## Running in the google cloud
 
